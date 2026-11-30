@@ -14,3 +14,4 @@ date,side,contract,contracts,opt_entry,opt_exit,opt_reason,pnl,balance
 2026-11-23,short,11/24 605P,8,1.14,0.29,stop,-680.72,11513.99
 2026-11-24,short,11/25 607P,8,1.14,0.61,stop,-424.72,11089.27
 2026-11-25,short,11/27 579P,8,1.12,1.456,trail,268.08,11357.35
+2026-11-30,short,12/01 635P,8,1.16,0.71,stop,-360.72,10996.63
