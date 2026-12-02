@@ -274,3 +274,56 @@ All tables: [`history30/results4.md`](history30/results4.md).
 
 That matches the published follow-up claim that opening-range breakouts work on stocks in play, not on index funds.
 It's a screen that passed narrowly on past data, not proof. The next honest test is forward paper trading with these exact rules.
+
+## Part 5: a new strategy, "noise area" intraday momentum (2016–2026, 5-minute bars)
+
+The user asked on 2026-12-02: "Find and try out a new strategy".
+- **Rules:** fixed in [`history30/PREREG5.md`](history30/PREREG5.md) (commit b673922) before any code was written.
+- **Code and tables:** [`history30/noise_momentum.py`](history30/noise_momentum.py) and [`history30/results5.md`](history30/results5.md).
+- **The strategy:** Zarattini, Aziz & Barbon (2024).
+  - Each half hour from 10:00 to 15:30, it is long when QQQ is above both a "noise band" and VWAP, short when it is below both, and otherwise flat.
+  - The band is today's open ± the average move from the open at that time of day over the last 14 sessions, widened for gaps.
+  - Everything closes at 16:00.
+- **Why this one:** it is published with exact rules, and we hadn't tested it. Two independent tests on SPY after publication (2024–2026) found its edge mostly gone, and nobody had tested QQQ.
+- **Bar:** QQQ t ≥ 2.24 after $0.01/share/side costs (2 tests), positive in both halves and after publication.
+
+**QQQ passed. SPY, the paper's own ETF, was much weaker.** At 1x with $0.01 a share each side:
+
+| | Mean per day | t | Growth/yr | Sharpe | Worst drop | Beta |
+|---|---|---|---|---|---|---|
+| QQQ, whole period (judged) | +4.3 bp | **+4.15** | +11.1% | 1.26 | −10% | −0.01 |
+| QQQ 2016-01 → 2021-06 | +3.4 bp | +2.38 | +8.5% | 1.02 | −10% | |
+| QQQ 2021-07 → 2026-12 | +5.3 bp | +3.47 | +13.7% | 1.49 | −7% | |
+| QQQ after publication (2024-05 → 2026-12) | +4.6 bp | +2.00 | +11.7% | 1.25 | −7% | |
+| SPY, whole period | +2.0 bp | +2.46 | +4.9% | 0.75 | −12% | |
+| SPY after publication | +0.8 bp | +0.49 | +1.7% | 0.31 | −10% | |
+| Buy and hold QQQ, same days | +7.9 bp | | +19.1% | 0.89 | −36% | |
+
+- **QQQ by year:** positive in 10 of 11 years. The exception is 2016, at −5.6%. It made +19.3% in 2022 while QQQ fell 33%.
+- **Low risk, not high growth:** about zero beta and a −10% worst drop. That makes it a diversifier. Buy and hold still grew faster (+19.1% a year).
+- **SPY replication:** SPY's post-publication Sharpe of 0.31 matches the outside replications' 0.39. That's evidence the code does what the paper does.
+
+**After-the-fact checks (not pre-registered; they show where it's fragile):**
+- **Late fills:** fills 5 minutes late still made +3.4 bp a day (t = +3.35). After publication that fell to t = +1.58.
+- **Costs are the danger:**
+  - At $0.02 a share each side: t = +3.46.
+  - At 2 bp of price each side (part 3's cost): t = +1.55, and SPY turns negative.
+  - QQQ's real spread is about 0.15 bp, so 2 bp is very conservative. But it shows the margin is thin.
+- **It is lumpy:**
+  - Without the best 1% of days (27 days, each above +1.9%), the mean drops to +1.4 bp (t = +1.63).
+  - Like the TSLA result in part 4, it is a bet on catching trend days.
+- **Both sides work:** long only made +2.3 bp a day (t = +3.4), short only +2.0 bp (t = +2.5).
+- **Trading rate:** 0.85 trades a day, with no trade on 41% of days.
+
+**What part 5 means:**
+- This is the first rule in parts 3–5 that passes a luck-corrected bar on QQQ itself.
+- The doubts are real:
+  - the outside SPY tests show the edge fading after publication;
+  - the result leans on a few big trend days;
+  - it needs share-level costs, not options.
+- **Next step:** a forward paper test with exactly these rules. It started 2026-12-02 at the 14:00 decision: [`NOISE.md`](NOISE.md), [`noise_paper.py`](noise_paper.py).
+- Nothing goes live without the user's go-ahead.
+
+**Every test run:** T1 (QQQ) and T2 (SPY), the 3 reported variants each (paper costs, no costs, volatility-targeted sizing), and the 8 after-the-fact checks per symbol. Nothing was re-run with other settings.
+
+**Bugs or fixes:** none were found after the first run. A refactor moved the band and position rule into functions for the live runner; the QQQ output was byte-identical before and after.
