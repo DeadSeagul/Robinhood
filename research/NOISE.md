@@ -29,11 +29,11 @@ The user asked on 2026-12-02: "Find and try out a new strategy". This is that st
 1. **Start.** During the morning task, after the ORB wait is launched, run:
 
    ```
-   python3 -I research/noise_paper.py run --until 11:55
+   python3 -I research/noise_paper.py run
    ```
 
-   Run it with Bash `run_in_background` and a timeout of 7,200,000 ms. It sleeps until each decision time, decides, logs to `noise_paper.csv`, and exits after the window.
-2. **Relaunch.** When it finishes, commit and push. Then relaunch for the next windows: `--until 13:55`, then `--until 15:55`, then `--until 16:01`. Each window is under 2 hours, and the last one does the 16:00 close.
+   Run it with Bash `run_in_background` and a timeout of 7,200,000 ms. It sleeps until each decision time, decides, and logs to `noise_paper.csv`. It exits on its own after 110 minutes, so it stays inside the 2-hour background limit.
+2. **Relaunch.** When it prints `state=window_done next=HH:MM`, commit and push, then run the same command again. Repeat until it prints `state=day_done`, which comes after the 16:00 close. That's about 4 windows a day.
    - A decision time more than 5 minutes late is logged as missed, never filled late.
    - The rules have no memory, so a missed time only skips that decision.
 3. **Notify.** Send a push note only when a position opens, flips or closes, and once with the day's result after 16:00. Commit and push after each window.

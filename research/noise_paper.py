@@ -2,7 +2,7 @@
 
 Paper only. Nothing here talks to a broker; it reads Yahoo's public chart data and writes research/noise_paper.csv.
 
-  python3 -I research/noise_paper.py run --until 15:59    # handle every decision time from now until then (background)
+  python3 -I research/noise_paper.py run    # handle decision times for up to 110 minutes, then exit (background)
   python3 -I research/noise_paper.py report
 
 At each decision time T (10:00 .. 15:30) it waits until T + 20 s, pulls the last month of 5-minute bars, rebuilds the bands
@@ -171,12 +171,18 @@ def eod(today: str) -> str:
 def run(args) -> None:
     now = now_et()
     today = now.strftime("%Y-%m-%d")
-    until = pd.Timestamp(f"{today} {args.until}").tz_localize("America/New_York")
+    # never outlive the 2-hour background limit: stop by max_minutes after launch, whatever --until says
+    until = min(pd.Timestamp(f"{today} {args.until}").tz_localize("America/New_York"),
+                now + pd.Timedelta(minutes=args.max_minutes))
     times = nm.DECISIONS + ["16:00"]
     done = state(read_log(), today)[4]
+    pending = []
     for t in times:
         at = pd.Timestamp(f"{today} {t}").tz_localize("America/New_York") + pd.Timedelta(seconds=20)
-        if t in done or at > until:
+        if t in done:
+            continue
+        if at > until:
+            pending.append(t)
             continue
         if now_et() > at + pd.Timedelta(minutes=5):
             print(f"{t} missed (more than 5 minutes late)", flush=True)
@@ -188,7 +194,10 @@ def run(args) -> None:
             print(eod(today) if t == "16:00" else step(t, today), flush=True)
         except Exception as e:  # one bad fetch must not kill the rest of the window
             print(f"{t} error: {e}", flush=True)
-    print(f"window done at {now_et().strftime('%H:%M:%S')}", flush=True)
+    if pending:
+        print(f"state=window_done next={pending[0]} at {now_et().strftime('%H:%M:%S')}: relaunch run", flush=True)
+    else:
+        print(f"state=day_done at {now_et().strftime('%H:%M:%S')}", flush=True)
 
 
 def report(args) -> None:
@@ -211,6 +220,7 @@ def main(argv=None) -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--until", default="16:01")
+    r.add_argument("--max-minutes", type=float, default=110.0)
     sub.add_parser("report")
     a = ap.parse_args(argv)
     {"run": run, "report": report}[a.cmd](a)
