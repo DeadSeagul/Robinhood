@@ -113,7 +113,7 @@ def state(log: pd.DataFrame, today: str):
 def append(row: dict) -> None:
     log = read_log()
     log = pd.concat([log, pd.DataFrame([row], columns=COLS)], ignore_index=True)
-    log.to_csv(LOG, index=False, float_format="%.6g")
+    log.to_csv(LOG, index=False, float_format="%.10g")
 
 
 def live_price() -> float:
