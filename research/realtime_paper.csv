@@ -31,3 +31,4 @@ date,logged_at_et,event,side,contract,contracts,opt_ask,opt_bid,qqq,reason,note
 2026-12-03,2026-12-03 11:01:28,shadow_exit,,,,2.22,2.08,671.9,target,"No-trail shadow: 2x resting limit 2.08 filled at the 11:01 check (bid 2.19 / ask 2.22 at 11:01:21, QQQ 671.90; the 11:00 minute printed a 1.90 high). After the official breakeven exit at 10:37 (1.03), the bid dipped to 1.16 at 10:40 then climbed: 1.55 at 10:55, 1.82 at 10:59. QQQ never near the 663.42 stop."
 2026-12-07,2026-12-07 09:48:22,entry,long,12/8 659C,9.0,1.06,1.04,645.755,,
 2026-12-07,2026-12-07 11:15:13,exit,,,,0.76,0.75,644.52,time,
+2026-12-08,2026-12-08 09:40:24,entry,long,12/9 662C,9.0,1.04,1.02,648.43,,
