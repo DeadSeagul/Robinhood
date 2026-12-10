@@ -38,3 +38,4 @@ date,logged_at_et,event,side,contract,contracts,opt_ask,opt_bid,qqq,reason,note
 2026-12-09,2026-12-09 10:18:27,exit,,,,1.02,1.0,653.37,breakeven,Breakeven armed 10:09:33 on an observed 1.30 bid (>= 1.275); the bid fell back to 1.00 at 10:18:23.
 2026-12-09,2026-12-09 11:10:21,shadow_exit,,,,1.03,1.02,653.82,time,90-minute time exit at 11:10; QQQ never neared the 646.49 stop and the 669C's 5-minute highs peaked at 1.32 (no 2.04 print).
 2026-12-10,2026-12-10 09:40:22,entry,long,12/11 670C,9.0,1.09,1.08,655.62,,
+2026-12-10,2026-12-10 10:18:49,exit,,,,0.32,0.31,646.0,stop,"QQQ 10:18 minute bar printed 646.00, below the 646.56 OR-low stop; sold at the 0.31 bid. Breakeven never armed (highest observed bid 1.35 at 09:42 vs 1.37 needed)."
