@@ -40,3 +40,25 @@ Known gaps:
 
 | Date | Version | Stocks passing | Notes |
 |---|---|---|---|
+| 2026-12-10 | v1 (first try) | 0 | Robinhood's operating-margin filter took "10" as a ratio of 10 (1,000%), so nothing passed. A query bug, not a rule change. |
+| 2026-12-10 | v1 | 15 (14 companies) | Same rules with operating margin ≥ 0.10. Results: [`screen_v1_2026-12-10.csv`](screen_v1_2026-12-10.csv). |
+
+## v1 results (2026-12-10 close)
+
+The 15 rows are 14 companies, since Fox has two share classes. The hand checks put them in three groups.
+
+**Kept (5).**
+
+| Stock | Price | Fwd P/E | Sales growth (latest qtr) | Off 52-wk high | Analyst mean target | What the check found |
+|---|---|---|---|---|---|---|
+| WDAY Workday | 166.35 | 12.9 | +11% | −27% | 204.55 (+23%) | Fell 9% on 11/25 after a soft Q4 subscription guide. GAAP net income fell 6%; the low P/E is on adjusted EPS, which leaves out large stock pay. |
+| THC Tenet Healthcare | 278.40 | 14.6 | +19% | −8% | 309.62 (+11%) | Adjusted EPS +79%. GAAP EPS ($12.41) is inflated by a non-operating item, so the screen's 237% EPS growth overstates it. Raised its 2026 outlook. |
+| ALSN Allison Transmission | 123.01 | 11.5 | +121% | −11% | 142.22 (+16%) | Most of the growth is the Dana off-highway purchase (closed 1/1/2026). The new unit earns thin margins so far (5% in Q3). Raised guidance. |
+| GCT GigaCloud | 68.76 | 11.2 | +27% | −6% | none in Robinhood | Revenue up 8 quarters running, no debt, $418M liquidity, buybacks. Short sellers alleged overstated revenue in 2023 and 2024; the company denied it. |
+| ANF Abercrombie & Fitch | 178.24 | 12.1 | +11% | −8% | 189.64 (+6%) | EPS +62% includes a $0.40 one-time tariff refund; about +45% without it. Already up 156% from its May low. |
+
+**Dropped (1 company): Fox (FOXA/FOX).** Its 22% growth came from the 2026 World Cup and record midterm political ads, which won't repeat in 2027.
+
+**Cyclical (8), kept on the list but flagged.** DINO, OVV, RRC, INSW, STNG, TRMD, HAFN and LPG earn what oil, gas, refining or tanker rates allow. Their P/Es of 4–11 are on boom-year earnings, and cyclicals often look cheapest at the top of the cycle. The pre-registered drop rules don't cover this, so they aren't dropped, only labeled.
+
+No probabilities of success are given. The analyst targets are other people's estimates, not a forecast from this screen.
