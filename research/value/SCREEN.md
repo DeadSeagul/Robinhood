@@ -54,7 +54,7 @@ The 15 rows are 14 companies, since Fox has two share classes. The hand checks p
 | WDAY Workday | 166.35 | 12.9 | +11% | −27% | 204.55 (+23%) | Fell 9% on 11/25 after a soft Q4 subscription guide. GAAP net income fell 6%; the low P/E is on adjusted EPS, which leaves out large stock pay. |
 | THC Tenet Healthcare | 278.40 | 14.6 | +19% | −8% | 309.62 (+11%) | Adjusted EPS +79%. GAAP EPS ($12.41) is inflated by a non-operating item, so the screen's 237% EPS growth overstates it. Raised its 2026 outlook. |
 | ALSN Allison Transmission | 123.01 | 11.5 | +121% | −11% | 142.22 (+16%) | Most of the growth is the Dana off-highway purchase (closed 1/1/2026). The new unit earns thin margins so far (5% in Q3). Raised guidance. |
-| GCT GigaCloud | 68.76 | 11.2 | +27% | −6% | none in Robinhood | Revenue up 8 quarters running, no debt, $418M liquidity, buybacks. Short sellers alleged overstated revenue in 2023 and 2024; the company denied it. |
+| GCT GigaCloud | 68.76 | 11.2 | +27% | −6% | none in Robinhood | Revenue up year on year in each of the last 4 quarters (Q3 +27%, net income +36%), no debt, $418M liquidity, buybacks. Short sellers alleged overstated revenue in 2023 and 2024; the company denied it. |
 | ANF Abercrombie & Fitch | 178.24 | 12.1 | +11% | −8% | 189.64 (+6%) | EPS +62% includes a $0.40 one-time tariff refund; about +45% without it. Already up 156% from its May low. |
 
 **Dropped (1 company): Fox (FOXA/FOX).** Its 22% growth came from the 2026 World Cup and record midterm political ads, which won't repeat in 2027.
