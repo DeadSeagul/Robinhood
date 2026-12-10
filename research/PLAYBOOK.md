@@ -1,5 +1,7 @@
 # Options Day-Trading Playbook
 
+> **Stopped 2026-12-10.** The user: "Can we scrap this whole idea. Let's move on to finding companies trading undervalue who have potential to take off". Both daily scheduled tasks (8:50am and 1:17pm ET) were disabled that day, not deleted. Final real-time record: 18 trades, P&L −$2,113.58, balance $7,886.42; the go-live bar (total P&L > 0 after 20 trades) was failed. Noise test final: 7 days, 5 trades, +$78.16. The next project is in [`value/SCREEN.md`](value/SCREEN.md).
+
 > **Status (2026-10-15): live trading is paused at the user's request. Paper trades only.** No real orders are placed. Every trading day the 5-minute ORB signal is scored after the close of its 90-minute window by [`paper_orb.py`](paper_orb.py), on QQQ shares and on the playbook option contract, and logged in [`paper_trades.csv`](paper_trades.csv). Practice drills ran out of unused dates and stopped on 2026-11-02 (results in [`REPLAY.md`](REPLAY.md)). From that day the $10,000 options-only paper account below is scored too. From 2026-11-10 the same trades are also paper traded **in real time**, at the live ask and bid ([`REALTIME.md`](REALTIME.md)). The bar for moving to real money was fixed in advance: after 20 real-time trades, the total P&L has to be above $0. Real-money trading resumes only if the user asks.
 
 Account: Robinhood **Agentic** (••••2243), $54.62 as of 2026-10-15 (started at $100).

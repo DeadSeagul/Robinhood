@@ -1,5 +1,7 @@
 # Noise-area momentum: forward paper test (QQQ shares)
 
+> **Stopped 2026-12-10.** The user: "Can we scrap this whole idea. Let's move on to finding companies trading undervalue who have potential to take off". Both daily scheduled tasks (8:50am and 1:17pm ET) were disabled that day, not deleted. Final real-time record: 18 trades, P&L −$2,113.58, balance $7,886.42; the go-live bar (total P&L > 0 after 20 trades) was failed. Noise test final: 7 days, 5 trades, +$78.16. The next project is in [`value/SCREEN.md`](value/SCREEN.md).
+
 The user asked on 2026-12-02: "Find and try out a new strategy". This is that strategy's forward test.
 
 - **Backtest:** [`history30/PREREG5.md`](history30/PREREG5.md), [`history30/results5.md`](history30/results5.md), and part 5 of [`HISTORY30.md`](HISTORY30.md).
