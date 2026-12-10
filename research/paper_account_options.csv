@@ -20,3 +20,4 @@ date,side,contract,contracts,opt_entry,opt_exit,opt_reason,pnl,balance
 2026-12-03,long,2026-12-04 677C,8,1.2,1.2,breakeven,-0.72,9948.38
 2026-12-08,long,2026-12-09 662C,8,1.16,1.16,breakeven,-0.72,9947.66
 2026-12-09,long,2026-12-10 668C,8,1.18,1.18,breakeven,-0.72,9946.94
+2026-12-10,long,2026-12-11 669C,8,1.12,1.12,breakeven,-0.72,9946.22
