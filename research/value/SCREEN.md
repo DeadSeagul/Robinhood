@@ -62,3 +62,28 @@ The 15 rows are 14 companies, since Fox has two share classes. The hand checks p
 **Cyclical (8), kept on the list but flagged.** DINO, OVV, RRC, INSW, STNG, TRMD, HAFN and LPG earn what oil, gas, refining or tanker rates allow. Their P/Es of 4–11 are on boom-year earnings, and cyclicals often look cheapest at the top of the cycle. The pre-registered drop rules don't cover this, so they aren't dropped, only labeled.
 
 No probabilities of success are given. The analyst targets are other people's estimates, not a forecast from this screen.
+
+## Screen v2: small caps, with live money (written 2026-12-18, before running)
+
+The user asked on 2026-12-18: "Can you look at small market cap stocks that have potential upside and you can live trade with the money in the account". That is explicit permission for real orders in the agent's Robinhood account, which held $54.62 cash and no positions on 2026-12-18.
+
+**Filters.** v1's rules are unchanged except three:
+- market cap $300M–$2B (was $2B–$50B)
+- 30-day average volume > 300,000 shares (was 500,000)
+- price ≥ $3, so no penny stocks
+
+**Checks.** The hand checks are the same as v1: one-off growth or cash flow, known red flags, and the cyclical label.
+
+**Buy rules.**
+1. Only "kept" names can be bought. Cyclicals (earnings set by oil, gas, refining, shipping or metal prices) and dropped names are not bought.
+2. Rank the kept names by PEG, lowest first, and buy the top 3.
+3. Split the cash equally, keeping about $1 back for price moves.
+4. Use dollar-based (fractional) orders where Robinhood allows them; otherwise whole shares when one fits the budget. No margin, no options.
+5. If fewer than 3 names survive, buy fewer. If none survive: NO TRADE.
+
+**Exit rules.**
+- Review each holding after its next quarterly report. Sell if it would no longer pass the screen, or if the check finds a red flag.
+- Sell if a holding closes 30% or more below its buy price.
+- Otherwise hold for up to 12 months, then re-run the screen.
+
+These are screening rules, not proof of future returns. All of the $54.62 can be lost.
