@@ -87,3 +87,41 @@ The user asked on 2026-12-18: "Can you look at small market cap stocks that have
 - Otherwise hold for up to 12 months, then re-run the screen.
 
 These are screening rules, not proof of future returns. All of the $54.62 can be lost.
+
+### v2 run log
+
+| Date | Version | Stocks passing | Notes |
+|---|---|---|---|
+| 2026-12-18 | v2 | 1 | Ridgepost Capital (RPC). Run after the close on Friday 12/18. |
+| 2026-12-18 | v2b (information only, no buys) | 4 | v2 without the 200-day trend test: ANIP, INOD, EZPW, RPC. Run to see what the trend test removed. Not used for buying, per the buy rules. |
+
+**RPC: Ridgepost Capital** (renamed from P10, Inc. on 2026-02-11), a private-markets asset manager in Dallas. Kept; not cyclical.
+
+| Item | Value |
+|---|---|
+| Price | $9.13 (12/18 close) |
+| Market cap | $995M |
+| Forward P/E | 7.8 |
+| PEG | 0.46 |
+| Price / free cash flow | 8.9 |
+| Latest-quarter revenue growth | +17% |
+| Latest-quarter EPS growth | +16% |
+| Operating margin | 27% |
+| Price vs 200-day average | +9.6% |
+| 52-week range | $6.79–$11.47 |
+| Dividend | $0.04 per quarter |
+
+The hand check found:
+- **Growth is real but partly bought.** Fee-paying assets under management rose 21% to $35.2B in Q3; it was 11% without the Stellus purchase. Fee-related earnings rose 19%.
+- **The P/E rests on adjusted earnings.** GAAP P/E is 29; adjusted EPS leaves out amortization from acquisitions and stock pay.
+- **No analyst targets** in Robinhood's data.
+- **No red flags found** in a search for probes or lawsuits. That isn't proof there are none.
+- **Buybacks:** 1.78M shares bought back in Q3 at about $8.36.
+
+**Buy decision under the rules:** one name survived, so $53.62 of the $54.62 goes into RPC with a dollar-based market order. Robinhood's order check passed with no alerts and doesn't require app approval. Placed after Friday's close, the order would fill at Monday 12/21's open. The order waits for the user to confirm it.
+
+| Ticker | v2b price | Fwd P/E | Sales growth | vs 200-day |
+|---|---|---|---|---|
+| ANIP | 75.08 | 7.1 | +28% | −1% |
+| INOD | 33.50 | 13.9 | +53% | −43% |
+| EZPW | 23.45 | 10.8 | +33% | −22% |
