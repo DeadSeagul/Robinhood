@@ -1,0 +1,2 @@
+date,symbol,shares,fill_price,last_close,pct_vs_fill,lowest_close_week,stop_level,value,rule_status,note
+2026-12-25,RPC,5.759398,9.31,9.24,-0.75%,9.08,6.52,53.22,"no rule fired (lowest close 9.08 > stop 6.52; no earnings since buy, next about 2027-02-12)","Week of 12/21; market closed 12/25, half day 12/24. Closes: 9.22, 9.08, 9.13, 9.24. The 12/21 fill at 9.31 was above that day's regular-session high of 9.25 in Robinhood's own bars."
